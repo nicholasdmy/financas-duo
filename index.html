@@ -37,7 +37,6 @@
       color: #ffffff;
     }
 
-    /* Padronização completa de selects nativos no modo claro e escuro */
     select.custom-select {
       -webkit-appearance: none;
       -moz-appearance: none;
@@ -548,45 +547,10 @@
         </button>
       </div>
 
-      <!-- Configuração Opcional de Nuvem Própria (Firebase) para GitHub Pages -->
-      <div class="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-2.5">
-        <button type="button" id="btn-toggle-cloud-config" class="w-full flex items-center justify-between text-left text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-indigo-500 transition">
-          <span>☁️ Sincronização em Nuvem (Firebase Próprio)</span>
-          <span class="text-[11px] text-indigo-500 underline">Configurar</span>
-        </button>
-        <div id="cloud-config-box" class="hidden p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-2.5">
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-            Para sincronizar em tempo real entre celular e PC no GitHub Pages, cole abaixo o objeto JSON <code class="font-mono text-indigo-500">firebaseConfig</code> do seu projeto gratuito no Firebase:
-          </p>
-          <textarea id="custom-firebase-config-input" rows="4" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "appId": "..."}' class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-          <div class="flex items-center justify-between gap-2">
-            <button type="button" id="btn-clear-cloud-config" class="text-[11px] font-semibold text-rose-500 hover:underline">Remover chave</button>
-            <button type="button" id="btn-save-cloud-config" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">Salvar & Conectar</button>
-          </div>
-        </div>
-      </div>
-
       <div class="text-[11px] text-slate-400 flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
         <span>ID Usuário: <span id="auth-uid-display" class="font-mono">...</span></span>
         <span id="modal-cloud-status" class="text-emerald-500 font-semibold">● Nuvem Ativa</span>
       </div>
-
-      <!-- Configuração Opcional de Firebase Próprio (GitHub Pages / Hospedagem Externa) -->
-      <details class="border-t border-slate-100 dark:border-slate-800 pt-3 text-xs">
-        <summary class="cursor-pointer font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 select-none">
-          ☁️ Sincronização em Nuvem (Firebase Próprio)
-        </summary>
-        <div class="mt-2.5 space-y-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80">
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-            Se estiver hospedando no GitHub Pages e aparecer <strong>Modo Local</strong>, cole abaixo o objeto JSON <code class="font-mono text-indigo-500">firebaseConfig</code> do seu projeto gratuito do Firebase para ativar a sincronização em tempo real:
-          </p>
-          <textarea id="custom-firebase-config-input" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}' class="w-full p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-          <div class="flex items-center justify-between gap-2">
-            <button type="button" id="btn-clear-custom-firebase" class="text-[11px] text-rose-500 hover:underline">Limpar config</button>
-            <button type="button" id="btn-save-custom-firebase" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold transition">Salvar e Conectar</button>
-          </div>
-        </div>
-      </details>
     </div>
   </div>
 
@@ -854,18 +818,19 @@
     // ==================== CONFIG & STATE ====================
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'financas-duo-brl-cad';
     const DEFAULT_FIREBASE_CONFIG = {
-        apiKey: "AIzaSyBt9ekN-HcQsdL05fsHSVqCn1rIgeEKouc",
-        authDomain: "financas-duo-d4422.firebaseapp.com",
-        projectId: "financas-duo-d4422",
-        storageBucket: "financas-duo-d4422.firebasestorage.app",
-        messagingSenderId: "34714296059",
-        appId: "1:34714296059:web:dd7783761767cfcba65a5e"
-     };
+      apiKey: "AIzaSyBt9ekN-HcQsdL05fsHSVqCn1rIgeEKouc",
+      authDomain: "financas-duo-d4422.firebaseapp.com",
+      projectId: "financas-duo-d4422",
+      storageBucket: "financas-duo-d4422.firebasestorage.app",
+      messagingSenderId: "34714296059",
+      appId: "1:34714296059:web:dd7783761767cfcba65a5e"
+    };
 
     const firebaseConfig = typeof __firebase_config !== 'undefined'
       ? JSON.parse(__firebase_config)
       : DEFAULT_FIREBASE_CONFIG;
-    // ==================== PWA & HOME SCREEN ICON GENERATOR (FULL-BLEED PURPLE + LARGE EMBLEM) ====================
+
+    // ==================== PWA & HOME SCREEN ICON GENERATOR ====================
     function renderAppBrandIconDataUrl(size = 512, roundedMask = false) {
       const canvas = document.createElement('canvas');
       canvas.width = size;
@@ -890,7 +855,6 @@
         ctx.clip();
       }
 
-      // Fundo gradiente índigo -> violeta -> roxo vibrante
       const grad = ctx.createLinearGradient(0, 0, size, size);
       grad.addColorStop(0, '#4f46e5');
       grad.addColorStop(0.5, '#7c3aed');
@@ -898,26 +862,22 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, size, size);
 
-      // Brilho radial sutil no centro para destacar o ícone
       const glow = ctx.createRadialGradient(size * 0.45, size * 0.42, size * 0.05, size * 0.5, size * 0.5, size * 0.55);
       glow.addColorStop(0, 'rgba(255, 255, 255, 0.16)');
       glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, size, size);
 
-      // Moeda dourada (BRL/Ouro) saindo do topo
       ctx.fillStyle = '#fbbf24';
       ctx.beginPath();
       ctx.arc(24 * s, 16 * s, 8.5 * s, 0, Math.PI * 2);
       ctx.fill();
 
-      // Moeda esmeralda (CAD/Câmbio) saindo do topo
       ctx.fillStyle = '#34d399';
       ctx.beginPath();
       ctx.arc(39 * s, 13.5 * s, 7.5 * s, 0, Math.PI * 2);
       ctx.fill();
 
-      // Corpo principal da carteira ocupando ~85% da largura
       const wx = 6 * s, wy = 19 * s, ww = 50 * s, wh = 37 * s, wr = 9.5 * s;
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
@@ -933,7 +893,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Aba lateral da carteira em índigo profundo
       const cx = 39 * s, cy = 30.5 * s, cw = 19 * s, ch = 14 * s, cr = 7 * s;
       ctx.fillStyle = '#4338ca';
       ctx.beginPath();
@@ -945,13 +904,11 @@
       ctx.closePath();
       ctx.fill();
 
-      // Fecho dourado da carteira
       ctx.fillStyle = '#fbbf24';
       ctx.beginPath();
       ctx.arc(44.5 * s, 37.5 * s, 3.1 * s, 0, Math.PI * 2);
       ctx.fill();
 
-      // Seta ascendente de crescimento em esmeralda
       ctx.strokeStyle = '#10b981';
       ctx.lineWidth = 4 * s;
       ctx.lineCap = 'round';
@@ -986,6 +943,9 @@
         appleLink.sizes = '180x180';
         appleLink.href = appleTouchUrl;
         document.head.appendChild(appleLink);
+
+        const existingManifest = document.querySelector('link[rel="manifest"]');
+        if (existingManifest) existingManifest.remove();
 
         const manifestObj = {
           name: 'Finanças Duo — BRL & CAD',
@@ -1072,9 +1032,7 @@
           const data = new TextEncoder().encode(`financas_duo_salt::${clean}`);
           const digest = await window.crypto.subtle.digest('SHA-256', data);
           return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
-        } catch (_) {
-          // fallback below
-        }
+        } catch (_) {}
       }
       let h = 2166136261;
       for (let i = 0; i < clean.length; i++) {
@@ -1431,13 +1389,58 @@
       renderOverview();
     }
 
-    // ==================== WORKSPACE & FIREBASE ====================
+    // ==================== WORKSPACE & FIREBASE (PERSISTÊNCIA ANDROID & iOS) ====================
+    const WORKSPACE_STORAGE_KEY = 'financas_duo_workspace_id_v1';
+    const USERNAME_STORAGE_KEY = 'financas_duo_username_v1';
+
+    function persistWorkspaceLocally(workspaceId) {
+      if (!workspaceId) return;
+      try { localStorage.setItem(WORKSPACE_STORAGE_KEY, workspaceId); } catch (_) {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('space', workspaceId);
+        url.hash = workspaceId;
+        window.history.replaceState(null, '', url.toString());
+      } catch (_) {
+        window.location.hash = workspaceId;
+      }
+      setupAppIconsAndManifest();
+    }
+
     function resolveInitialWorkspace() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const querySpace = (params.get('space') || '').trim();
+        if (querySpace && querySpace.length >= 4) {
+          persistWorkspaceLocally(querySpace);
+          return querySpace;
+        }
+      } catch (_) {}
+
       const hash = window.location.hash.replace('#', '').trim();
-      if (hash && hash.length >= 4) return hash;
+      if (hash && hash.length >= 4) {
+        persistWorkspaceLocally(hash);
+        return hash;
+      }
+
+      try {
+        const savedSpace = (localStorage.getItem(WORKSPACE_STORAGE_KEY) || '').trim();
+        if (savedSpace && savedSpace.length >= 4) {
+          persistWorkspaceLocally(savedSpace);
+          return savedSpace;
+        }
+      } catch (_) {}
+
       const randomCode = 'duo-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-      window.location.hash = randomCode;
+      persistWorkspaceLocally(randomCode);
       return randomCode;
+    }
+
+    function loadSavedUserName() {
+      try {
+        const saved = (localStorage.getItem(USERNAME_STORAGE_KEY) || '').trim();
+        if (saved) state.userName = saved;
+      } catch (_) {}
     }
 
     function updateSyncBadge(status, text) {
@@ -1456,6 +1459,7 @@
     }
 
     async function initFirebase() {
+      loadSavedUserName();
       const initialWs = resolveInitialWorkspace();
       state.workspaceId = initialWs;
       document.getElementById('header-workspace-label').textContent = initialWs;
@@ -1499,7 +1503,7 @@
       state.unsubscribers = [];
 
       state.workspaceId = workspaceId;
-      window.location.hash = workspaceId;
+      persistWorkspaceLocally(workspaceId);
       document.getElementById('header-workspace-label').textContent = workspaceId;
       document.getElementById('workspace-code-display').value = workspaceId;
 
@@ -2305,7 +2309,6 @@
         return;
       }
 
-      // Auto-select matching currency card if none selected
       if (!selectedCardId) {
         const matching = state.cards.find(c => c.currency === activeCurr) || state.cards[0];
         if (matching) {
@@ -2363,12 +2366,6 @@
       document.getElementById('user-display-name-input').value = state.userName;
       document.getElementById('pin-new-input').value = '';
       document.getElementById('pin-confirm-input').value = '';
-      const customFbInput = document.getElementById('custom-firebase-config-input');
-      if (customFbInput) {
-        try {
-          customFbInput.value = localStorage.getItem(CUSTOM_FB_STORAGE_KEY) || '';
-        } catch (_) {}
-      }
       updatePinHeaderAndModalUI();
       document.getElementById('modal-workspace').classList.remove('hidden');
     }
@@ -2676,7 +2673,6 @@
         }
       }
 
-      // ==================== EXTRAÇÃO AVANÇADA DE DATA (BRASIL & CANADÁ) ====================
       const MONTH_MAP = {
         JAN: 1, JANEIRO: 1, JANUARY: 1,
         FEV: 2, FEVEREIRO: 2, FEB: 2, FEBRUARY: 2,
@@ -2739,7 +2735,6 @@
             day = p1;
             month = p2;
           }
-          // Se a interpretação inicial cair no futuro distante (>7 dias) e a inversa for válida e passada/atual, inverte
           if (isValidCalendarDate(year, month, day) && isValidCalendarDate(year, day, month)) {
             const chosenTime = new Date(year, month - 1, day).getTime();
             const swappedTime = new Date(year, day - 1, month).getTime();
@@ -2767,30 +2762,24 @@
         let score = 10;
         const candidateTime = new Date(resolved.year, resolved.month - 1, resolved.day).getTime();
 
-        // Penaliza anos muito antigos ou futuros improváveis
         if (resolved.year < 2023) score -= 18;
         else if (resolved.year >= 2024 && resolved.year <= todayRef.getFullYear() + 1) score += 6;
 
         if (candidateTime > maxFutureMs) score -= 22;
 
-        // Proximidade com a data atual (recibos geralmente são recentes)
         const diffDays = Math.abs(todayRef.getTime() - candidateTime) / (1000 * 60 * 60 * 24);
         if (diffDays <= 45) score += 6;
         else if (diffDays <= 365) score += 3;
 
-        // Palavras-chave positivas na linha
         if (/\b(DATA|EMISS[AÃ]O|DATE|TRANS(?:ACTION)?|TIME|HORA|CUPOM|RECEIPT|SALE|COMPRA|PEDIDO|ORDER|CHECKOUT)\b/.test(lineUpper)) {
           score += 12;
         }
         if (hasTimeNearby) {
           score += 8;
         }
-        // Datas geralmente aparecem no cabeçalho ou bloco da transação
         if (lineIdx < Math.ceil(lines.length * 0.65)) {
           score += 3;
         }
-
-        // Penaliza palavras-chave de rodapé/validade/software
         if (/\b(VALIDADE|VAL\.|VENC(?:IMENTO)?|EXP(?:IRY|IRES)?|VERS[AÃ]O|VERSION|SOFTWARE|AUTORIZA[CÇ][AÃ]O|FAB(?:RICA[CÇ][AÃ]O)?|LOTE)\b/.test(lineUpper)) {
           score -= 20;
         }
@@ -2805,8 +2794,6 @@
         const lineUpper = rawLine.toUpperCase();
         const hasTimeNearby = /\b([01]?\d|2[0-3]):[0-5]\d(?::[0-5]\d)?\b/.test(lineUpper);
 
-        // 1) Formatos com mês por extenso ou abreviado (Inglês e Português)
-        // Ex: "Dec 04, 2026", "DEC 04/26", "04 Dec 2026", "04/DEZ/2026", "04 de dezembro de 2026", "2026 Dec 04"
         const namedRegexA = new RegExp(`\\b(${monthNamesPattern})\\.?[\\s,/.-]+([0-3]?\\d)(?:ST|ND|RD|TH)?[\\s,/.-]+(20\\d{2}|\\d{2})\\b`, 'gi');
         const namedRegexB = new RegExp(`\\b([0-3]?\\d)(?:ST|ND|RD|TH)?(?:\\s+DE)?[\\s,/.-]+(${monthNamesPattern})\\.?(?:\\s+DE)?[\\s,/.-]+(20\\d{2}|\\d{2})\\b`, 'gi');
         const namedRegexC = new RegExp(`\\b(20\\d{2})[\\s,/.-]+(${monthNamesPattern})\\.?[\\s,/.-]+([0-3]?\\d)\\b`, 'gi');
@@ -2859,10 +2846,8 @@
           }
         }
 
-        // 2) Formatos numéricos com normalização de caracteres OCR (O->0, I/l->1, S->5, B->8, espaços em separadores)
         const numNormalizedLine = normalizeOcrNumericFragment(rawLine);
 
-        // ISO: YYYY-MM-DD ou YYYY/MM/DD ou YYYY.MM.DD
         const isoRegex = /\b(20\d{2})[/.-](0?[1-9]|1[0-2])[/.-](0?[1-9]|[12]\d|3[01])\b/g;
         for (const m of numNormalizedLine.matchAll(isoRegex)) {
           const year = parseInt(m[1], 10);
@@ -2880,7 +2865,6 @@
           }
         }
 
-        // DD/MM/YYYY, MM/DD/YYYY, DD-MM-YY, DD.MM.YYYY, etc.
         const dmyOrMdyRegex = /\b(0?[1-9]|[12]\d|3[01])[/.-](0?[1-9]|[12]\d|3[01])[/.-](20\d{2}|\d{2})\b/g;
         for (const m of numNormalizedLine.matchAll(dmyOrMdyRegex)) {
           const p1 = parseInt(m[1], 10);
@@ -3343,7 +3327,6 @@
 
     // ==================== EVENT LISTENERS REGISTRATION ====================
     function bindAllEvents() {
-      // Top Header Buttons
       document.getElementById('btn-open-workspace').addEventListener('click', openWorkspaceModal);
       document.getElementById('btn-curr-BRL').addEventListener('click', () => setActiveCurrency('BRL'));
       document.getElementById('btn-curr-CAD').addEventListener('click', () => setActiveCurrency('CAD'));
@@ -3352,7 +3335,6 @@
       document.getElementById('btn-lock-now').addEventListener('click', () => lockPanelNow(true));
       document.getElementById('btn-toggle-theme').addEventListener('click', toggleTheme);
 
-      // Lock Screen Keypad & Physical Keyboard Support
       document.getElementById('pin-keypad-grid').addEventListener('click', (e) => {
         const digitBtn = e.target.closest('[data-pin-digit]');
         if (digitBtn) handlePinDigitInput(digitBtn.dataset.pinDigit);
@@ -3391,7 +3373,6 @@
         }
       });
 
-      // PIN Config in Workspace Modal
       document.getElementById('pin-enabled-toggle').addEventListener('change', (e) => {
         const fields = document.getElementById('pin-config-fields');
         if (e.target.checked) {
@@ -3409,12 +3390,10 @@
       document.getElementById('btn-save-pin').addEventListener('click', savePinSettings);
       document.getElementById('btn-disable-pin').addEventListener('click', disablePinSettings);
 
-      // Navigation Tabs
       document.querySelectorAll('.nav-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // Month Navigation & Top Actions
       document.getElementById('btn-prev-month').addEventListener('click', () => changeMonth(-1));
       document.getElementById('btn-next-month').addEventListener('click', () => changeMonth(1));
       document.getElementById('btn-scan-receipt-top').addEventListener('click', openScanReceiptModal);
@@ -3425,16 +3404,13 @@
       document.getElementById('btn-add-card-tab').addEventListener('click', openCardModal);
       document.getElementById('btn-close-month').addEventListener('click', toggleMonthClosing);
 
-      // Empty State Banner Actions
       document.getElementById('btn-populate-sample').addEventListener('click', populateSampleData);
       document.getElementById('btn-invite-banner').addEventListener('click', openWorkspaceModal);
 
-      // Overview Chart & Budget Currency Controls
       document.getElementById('chart-currency-select').addEventListener('change', renderOverview);
       document.getElementById('budget-curr-BRL').addEventListener('click', () => setBudgetCurrency('BRL'));
       document.getElementById('budget-curr-CAD').addEventListener('click', () => setBudgetCurrency('CAD'));
 
-      // Transaction Filters
       ['filter-search', 'filter-type', 'filter-currency', 'filter-payment', 'filter-category'].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
@@ -3443,7 +3419,6 @@
         }
       });
 
-      // Modal Close Buttons & Backdrop Click
       document.querySelectorAll('[data-close-modal]').forEach(btn => {
         btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
       });
@@ -3456,7 +3431,6 @@
         }
       });
 
-      // Workspace Modal Controls
       document.getElementById('btn-copy-workspace').addEventListener('click', () => {
         const input = document.getElementById('workspace-code-display');
         input.select();
@@ -3472,6 +3446,7 @@
         const val = document.getElementById('user-display-name-input').value.trim();
         if (val) {
           state.userName = val;
+          try { localStorage.setItem(USERNAME_STORAGE_KEY, val); } catch (_) {}
           showToast(`Nome atualizado para "${val}"`, 'success');
         }
       });
@@ -3492,40 +3467,6 @@
         showToast(`Novo espaço criado: ${newCode}`, 'success');
       });
 
-      const btnSaveCustomFb = document.getElementById('btn-save-custom-firebase');
-      if (btnSaveCustomFb) {
-        btnSaveCustomFb.addEventListener('click', () => {
-          const raw = (document.getElementById('custom-firebase-config-input').value || '').trim();
-          if (!raw) {
-            showToast('Cole o JSON firebaseConfig antes de salvar.', 'error');
-            return;
-          }
-          try {
-            const parsed = JSON.parse(raw);
-            if (!parsed || !parsed.apiKey || !parsed.projectId) {
-              showToast('JSON inválido: verifique apiKey e projectId.', 'error');
-              return;
-            }
-            localStorage.setItem(CUSTOM_FB_STORAGE_KEY, JSON.stringify(parsed));
-            showToast('Configuração salva! Recarregando...', 'success');
-            setTimeout(() => window.location.reload(), 600);
-          } catch (_) {
-            showToast('Formato JSON inválido. Use aspas duplas nas chaves.', 'error');
-          }
-        });
-      }
-
-      const btnClearCustomFb = document.getElementById('btn-clear-custom-firebase');
-      if (btnClearCustomFb) {
-        btnClearCustomFb.addEventListener('click', () => {
-          try { localStorage.removeItem(CUSTOM_FB_STORAGE_KEY); } catch (_) {}
-          document.getElementById('custom-firebase-config-input').value = '';
-          showToast('Configuração removida! Recarregando...', 'info');
-          setTimeout(() => window.location.reload(), 600);
-        });
-      }
-
-      // Transaction Form & Receipt Scanner
       document.getElementById('tx-form').addEventListener('submit', handleSaveTransaction);
       document.getElementById('tx-type').addEventListener('change', () => onTxTypeOrCurrencyChange(false));
       document.getElementById('tx-currency').addEventListener('change', () => onTxTypeOrCurrencyChange(false));
@@ -3537,7 +3478,6 @@
       document.getElementById('btn-reset-ocr').addEventListener('click', resetReceiptScanner);
       document.getElementById('btn-new-card-from-tx').addEventListener('click', openCardModal);
 
-      // Visual Payment Method & Card Pill Delegation
       document.getElementById('tx-payment-methods-grid').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-select-payment]');
         if (!btn) return;
@@ -3552,17 +3492,14 @@
         renderCardPillsInModal();
       });
 
-      // FX Form
       document.getElementById('fx-form').addEventListener('submit', handleSaveFx);
       document.getElementById('fx-direction').addEventListener('change', () => recalculateFx('from'));
       document.getElementById('fx-from-amount').addEventListener('input', () => recalculateFx('from'));
       document.getElementById('fx-rate').addEventListener('input', () => recalculateFx('rate'));
       document.getElementById('fx-to-amount').addEventListener('input', () => recalculateFx('to'));
 
-      // Card Form
       document.getElementById('card-form').addEventListener('submit', handleSaveCard);
 
-      // Event Delegation for Dynamic Lists (Transactions, Cards, FX Widget, Budget Inputs)
       document.body.addEventListener('click', (e) => {
         const actionBtn = e.target.closest('[data-action]');
         if (!actionBtn) return;
