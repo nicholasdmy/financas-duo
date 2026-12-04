@@ -3196,6 +3196,71 @@
       });
       document.getElementById('btn-save-pin').addEventListener('click', savePinSettings);
       document.getElementById('btn-disable-pin').addEventListener('click', disablePinSettings);
+
+      // Navigation Tabs
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Month Navigation & Top Actions
+      document.getElementById('btn-prev-month').addEventListener('click', () => changeMonth(-1));
+      document.getElementById('btn-next-month').addEventListener('click', () => changeMonth(1));
+      document.getElementById('btn-scan-receipt-top').addEventListener('click', openScanReceiptModal);
+      document.getElementById('btn-new-tx-top').addEventListener('click', () => openTransactionModal());
+      document.getElementById('btn-new-tx-list').addEventListener('click', () => openTransactionModal());
+      document.getElementById('btn-open-fx-tx').addEventListener('click', openFxModal);
+      document.getElementById('btn-open-fx-widget').addEventListener('click', openFxModal);
+      document.getElementById('btn-add-card-tab').addEventListener('click', openCardModal);
+      document.getElementById('btn-close-month').addEventListener('click', toggleMonthClosing);
+
+      // Empty State Banner Actions
+      document.getElementById('btn-populate-sample').addEventListener('click', populateSampleData);
+      document.getElementById('btn-invite-banner').addEventListener('click', openWorkspaceModal);
+
+      // Overview Chart & Budget Currency Controls
+      document.getElementById('chart-currency-select').addEventListener('change', renderOverview);
+      document.getElementById('budget-curr-BRL').addEventListener('click', () => setBudgetCurrency('BRL'));
+      document.getElementById('budget-curr-CAD').addEventListener('click', () => setBudgetCurrency('CAD'));
+
+      // Transaction Filters
+      ['filter-search', 'filter-type', 'filter-currency', 'filter-payment', 'filter-category'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', renderTransactions);
+          el.addEventListener('change', renderTransactions);
+        }
+      });
+
+      // Modal Close Buttons & Backdrop Click
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+      ['modal-workspace', 'modal-transaction', 'modal-fx', 'modal-card'].forEach(modalId => {
+        const overlay = document.getElementById(modalId);
+        if (overlay) {
+          overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeModal(modalId);
+          });
+        }
+      });
+
+      // Workspace Modal Controls
+      document.getElementById('btn-copy-workspace').addEventListener('click', () => {
+        const input = document.getElementById('workspace-code-display');
+        input.select();
+        input.setSelectionRange(0, 99999);
+        try {
+          document.execCommand('copy');
+          showToast('Código do espaço copiado!', 'success');
+        } catch (_) {
+          showToast('Copie o código manualmente.', 'info');
+        }
+      });
+      document.getElementById('btn-save-username').addEventListener('click', () => {
+        const val = document.getElementById('user-display-name-input').value.trim();
+        if (val) {
+          state.userName = val;
+          showToast(`Nome atualizado para "${val}"`, 'success');
         }
       });
       document.getElementById('btn-join-workspace').addEventListener('click', () => {
