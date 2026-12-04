@@ -853,8 +853,18 @@
 
     // ==================== CONFIG & STATE ====================
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'financas-duo-brl-cad';
-    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+    const DEFAULT_FIREBASE_CONFIG = {
+        apiKey: "AIzaSyBt9ekN-HcQsdL05fsHSVqCn1rIgeEKouc",
+        authDomain: "financas-duo-d4422.firebaseapp.com",
+        projectId: "financas-duo-d4422",
+        storageBucket: "financas-duo-d4422.firebasestorage.app",
+        messagingSenderId: "34714296059",
+        appId: "1:34714296059:web:dd7783761767cfcba65a5e"
+     };
 
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
+      : DEFAULT_FIREBASE_CONFIG;
     // ==================== PWA & HOME SCREEN ICON GENERATOR (FULL-BLEED PURPLE + LARGE EMBLEM) ====================
     function renderAppBrandIconDataUrl(size = 512, roundedMask = false) {
       const canvas = document.createElement('canvas');
