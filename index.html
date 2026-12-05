@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Finanças Duo" />
   <meta name="theme-color" content="#090d16" />
-  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='50%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%239333ea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Ccircle cx='24' cy='16' r='8.5' fill='%23fbbf24'/%3E%3Ccircle cx='39' cy='13.5' r='7.5' fill='%2334d399'/%3E%3Crect x='7' y='19' width='48' height='36' rx='9' fill='%23ffffff'/%3E%3Cpath d='M39 30h18v14H39a7 7 0 010-14z' fill='%234338ca'/%3E%3Ccircle cx='44.5' cy='37' r='3' fill='%23fbbf24'/%3E%3Cpath d='M13 44l9-9 6 5.5 9.5-10.5' fill='none' stroke='%2310b981' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32.5 30h5.5v5.5' fill='none' stroke='%2310b981' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='50%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%239333ea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Ccircle cx='24' cy='16' r='8.5' fill='%23fbbf24'/%3E%3Ccircle cx='39' cy='13.5' r='7.5' fill='%2334d399'/%3E%3Crect x='7' y='19' width='48' height='36' rx='9' fill='%23ffffff'/%3E%3Cpath d='M39 30.5h18v14H39a7 7 0 010-14z' fill='%234338ca'/%3E%3Ccircle cx='44.5' cy='37.5' r='3' fill='%23fbbf24'/%3E%3Cpath d='M13 44l9-9 6 5.5 9.5-10.5' fill='none' stroke='%2310b981' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32.5 30h5.5v5.5' fill='none' stroke='%2310b981' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <title>Finanças Duo — BRL & CAD</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -360,6 +360,23 @@
 
     <!-- ==================== TAB 2: MOVIMENTAÇÕES ==================== -->
     <section id="view-transactions" class="hidden space-y-5">
+      <!-- Painel Recolhível de Assinaturas & Recorrências Contínuas -->
+      <div id="recurring-rules-panel" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-indigo-200/80 dark:border-indigo-800/60 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-sm">🔁</span>
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold">Assinaturas & Fixos Contínuos Ativos (<span id="recurring-rules-count">0</span>)</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Lançados automaticamente todo mês sem data de término</p>
+            </div>
+          </div>
+          <button type="button" id="btn-toggle-recurring-list" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+            Ocultar
+          </button>
+        </div>
+        <div id="recurring-rules-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
           <div class="lg:col-span-2">
@@ -554,7 +571,7 @@
     </div>
   </div>
 
-  <!-- Modal 2: Lançar / Editar Movimentação + Leitor de Recibo OCR -->
+  <!-- Modal 2: Lançar / Editar Movimentação + Leitor de Recibo OCR + Recorrência -->
   <div id="modal-transaction" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-lg w-full p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
@@ -632,7 +649,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div class="sm:col-span-7">
             <label class="block text-xs font-semibold mb-1">Descrição</label>
-            <input type="text" id="tx-desc" required placeholder="Ex: Supermercado, Salário..." class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+            <input type="text" id="tx-desc" required placeholder="Ex: Aluguel, Supermercado, Netflix..." class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
           </div>
           <div class="sm:col-span-5">
             <label class="block text-xs font-semibold mb-1">Valor</label>
@@ -652,6 +669,48 @@
               <span id="tx-date-ocr-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">📷 Data lida</span>
             </div>
             <input type="date" id="tx-date" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm transition-all">
+          </div>
+        </div>
+
+        <!-- Opção de Recorrência Mensal (Aluguel / Assinaturas / Salário) -->
+        <div id="tx-recurrence-wrapper" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="text-base">🔁</span>
+              <div>
+                <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Repetir mensalmente</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Para aluguel, salário, internet ou assinaturas</p>
+              </div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" id="tx-is-recurring" class="sr-only peer">
+              <div class="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+            </label>
+          </div>
+
+          <div id="tx-recurrence-options" class="hidden pt-2.5 border-t border-slate-200/80 dark:border-slate-700/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="tx-recurrence-mode" class="block text-[11px] font-semibold mb-1">Duração</label>
+              <select id="tx-recurrence-mode" class="custom-select w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                <option value="ongoing">♾️ Contínuo (Assinaturas / Sem fim)</option>
+                <option value="fixed">📅 Prazo definido (Ex: Aluguel)</option>
+              </select>
+            </div>
+            <div id="tx-recurrence-months-box" class="hidden">
+              <label for="tx-recurrence-months" class="block text-[11px] font-semibold mb-1">Quantidade de meses</label>
+              <select id="tx-recurrence-months" class="custom-select w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                <option value="2">2 meses</option>
+                <option value="3">3 meses</option>
+                <option value="6">6 meses</option>
+                <option value="12" selected>12 meses (1 ano)</option>
+                <option value="18">18 meses</option>
+                <option value="24">24 meses (2 anos)</option>
+                <option value="36">36 meses (3 anos)</option>
+              </select>
+            </div>
+            <p id="tx-recurrence-hint" class="sm:col-span-2 text-[11px] text-indigo-600 dark:text-indigo-400">
+              Será lançado automaticamente todo mês no mesmo dia até você cancelar.
+            </p>
           </div>
         </div>
 
@@ -1011,6 +1070,8 @@
       cards: [],
       budgets: {},
       closedMonths: {},
+      recurringRules: [],
+      showRecurringList: true,
       workspacePinHash: '',
       workspacePinLockMode: 'open',
       pinBuffer: '',
@@ -1348,6 +1409,21 @@
       return d.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
     }
 
+    function addMonthsClamped(isoDateStr, monthsToAdd) {
+      const [yStr, mStr, dStr] = (isoDateStr || '').split('-');
+      const baseYear = parseInt(yStr, 10) || now.getFullYear();
+      const baseMonth = (parseInt(mStr, 10) || 1) - 1;
+      const baseDay = parseInt(dStr, 10) || 1;
+
+      const totalMonths = baseYear * 12 + baseMonth + monthsToAdd;
+      const targetYear = Math.floor(totalMonths / 12);
+      const targetMonth = totalMonths % 12;
+      const maxDayInTarget = new Date(targetYear, targetMonth + 1, 0).getDate();
+      const clampedDay = Math.min(baseDay, maxDayInTarget);
+
+      return `${targetYear}-${String(targetMonth + 1).padStart(2, '0')}-${String(clampedDay).padStart(2, '0')}`;
+    }
+
     function getCategoryInfo(catId) {
       return CATEGORIES.find(c => c.id === catId) || { id: catId, name: 'Outros', icon: '📌', color: '#94a3b8' };
     }
@@ -1519,6 +1595,7 @@
         state.transactions = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
         state.transactions.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
         updateSyncBadge('online', 'Sincronizado');
+        ensureOngoingRecurringForMonth(state.selectedYear, state.selectedMonth);
         renderAll();
       }, (err) => {
         console.error('Erro onSnapshot transactions:', err);
@@ -1538,19 +1615,101 @@
           const data = docSnap.data();
           state.budgets = data.budgets || {};
           state.closedMonths = data.closedMonths || {};
+          state.recurringRules = Array.isArray(data.recurringRules) ? data.recurringRules : [];
           state.workspacePinHash = data.securityPinHash || '';
           state.workspacePinLockMode = data.securityPinLockMode || 'open';
         } else {
           state.budgets = {};
           state.closedMonths = {};
+          state.recurringRules = [];
           state.workspacePinHash = '';
           state.workspacePinLockMode = 'open';
         }
         evaluatePinLockOnLoad();
+        ensureOngoingRecurringForMonth(state.selectedYear, state.selectedMonth);
         renderAll();
       }, (err) => console.error('Erro onSnapshot settings:', err));
 
       state.unsubscribers.push(unsubTx, unsubCards, unsubSettings);
+    }
+
+    // ==================== ONGOING RECURRING ENGINE (ASSINATURAS SEM DATA FIM) ====================
+    const pendingMaterializedIds = new Set();
+
+    async function ensureOngoingRecurringForMonth(year, monthIndex) {
+      if (!state.recurringRules || state.recurringRules.length === 0) return;
+
+      const targetMonthKey = getMonthKey(year, monthIndex);
+
+      for (const rule of state.recurringRules) {
+        if (!rule || !rule.id || !rule.startDate) continue;
+        const startMonthKey = rule.startDate.slice(0, 7);
+        if (targetMonthKey < startMonthKey) continue;
+
+        const deterministicDocId = `rec_${rule.id}_${targetMonthKey}`;
+        if (pendingMaterializedIds.has(deterministicDocId)) continue;
+
+        const alreadyExists = state.transactions.some(
+          tx => tx.id === deterministicDocId || (tx.recurrenceRuleId === rule.id && (tx.date || '').startsWith(targetMonthKey))
+        );
+        if (alreadyExists) continue;
+
+        const [sY, sM] = startMonthKey.split('-').map(Number);
+        const monthsDiff = (year - sY) * 12 + (monthIndex - (sM - 1));
+        const targetDate = addMonthsClamped(rule.startDate, Math.max(0, monthsDiff));
+
+        const txPayload = {
+          type: rule.type || 'expense',
+          currency: rule.currency || 'BRL',
+          description: rule.description,
+          amount: Number(rule.amount) || 0,
+          category: rule.category || 'assinaturas',
+          date: targetDate,
+          paymentMethod: rule.paymentMethod || 'transfer',
+          cardId: rule.cardId || null,
+          installments: 1,
+          recurrenceRuleId: rule.id,
+          isRecurring: true,
+          author: rule.author || state.userName,
+          createdAt: new Date().toISOString()
+        };
+
+        pendingMaterializedIds.add(deterministicDocId);
+
+        if (!db || !currentUser) {
+          state.transactions.unshift({ id: deterministicDocId, ...txPayload });
+          renderAll();
+          continue;
+        }
+
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', `ws_${getSafeWsPrefix()}_transactions`, deterministicDocId);
+          await setDoc(docRef, txPayload, { merge: true });
+        } catch (err) {
+          pendingMaterializedIds.delete(deterministicDocId);
+          console.error('Erro ao gerar recorrência contínua:', err);
+        }
+      }
+    }
+
+    async function cancelOngoingRecurringRule(ruleId) {
+      const updatedRules = state.recurringRules.filter(r => r.id !== ruleId);
+      state.recurringRules = updatedRules;
+
+      if (!db || !currentUser) {
+        renderAll();
+        showToast('Assinatura contínua encerrada.', 'info');
+        return;
+      }
+
+      try {
+        const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', `ws_${getSafeWsPrefix()}_settings`, 'main');
+        await setDoc(settingsRef, { recurringRules: updatedRules }, { merge: true });
+        showToast('Assinatura contínua encerrada. Meses futuros não serão mais cobrados.', 'info');
+      } catch (err) {
+        console.error(err);
+        showToast('Erro ao cancelar assinatura.', 'error');
+      }
     }
 
     // ==================== CORE CALCULATIONS ====================
@@ -1668,6 +1827,7 @@
       if (m > 11) { m = 0; y++; }
       state.selectedMonth = m;
       state.selectedYear = y;
+      ensureOngoingRecurringForMonth(y, m);
       renderAll();
     }
 
@@ -1684,6 +1844,7 @@
       }
 
       renderOverview();
+      renderRecurringRulesPanel();
       renderTransactions();
       renderCards();
       renderBudget();
@@ -1978,7 +2139,50 @@
       }).join('');
     }
 
-    // ==================== TAB 2: MOVIMENTAÇÕES ====================
+    // ==================== TAB 2: MOVIMENTAÇÕES & RECORRÊNCIAS ====================
+    function renderRecurringRulesPanel() {
+      const panel = document.getElementById('recurring-rules-panel');
+      const list = document.getElementById('recurring-rules-list');
+      const countEl = document.getElementById('recurring-rules-count');
+      if (!panel || !list || !countEl) return;
+
+      if (!state.recurringRules || state.recurringRules.length === 0) {
+        panel.classList.add('hidden');
+        return;
+      }
+
+      panel.classList.remove('hidden');
+      countEl.textContent = state.recurringRules.length;
+
+      if (!state.showRecurringList) {
+        list.classList.add('hidden');
+        return;
+      }
+      list.classList.remove('hidden');
+
+      list.innerHTML = state.recurringRules.map(rule => {
+        const cat = getCategoryInfo(rule.category);
+        const dayStr = (rule.startDate || '').slice(8, 10) || '01';
+        const isInc = rule.type === 'income';
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm">${cat.icon}</span>
+                <p class="text-xs font-bold truncate">${rule.description}</p>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                <span class="font-bold ${isInc ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${formatMoney(rule.amount, rule.currency)}</span> • Todo dia ${dayStr}
+              </p>
+            </div>
+            <button type="button" data-action="cancel-recurring" data-id="${rule.id}" class="shrink-0 px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-300 text-[11px] font-semibold transition" title="Parar cobrança nos próximos meses">
+              Encerrar
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderTransactions() {
       const targetPrefix = getMonthKey(state.selectedYear, state.selectedMonth);
       const search = (document.getElementById('filter-search').value || '').toLowerCase();
@@ -2050,6 +2254,9 @@
         const installmentsBadge = (payMeta.id === 'credit' && tx.installments && Number(tx.installments) > 1)
           ? `<span class="px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-[10px] font-bold">${tx.installments}x</span>`
           : '';
+        const recurringBadge = tx.isRecurring
+          ? `<span class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 text-[10px] font-bold" title="Lançamento recorrente">🔁 Fixo</span>`
+          : '';
 
         return `
           <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
@@ -2067,6 +2274,7 @@
                     ${payMeta.icon} ${payMeta.id === 'credit' && cardObj ? cardObj.name : payMeta.label}
                   </span>
                   ${installmentsBadge}
+                  ${recurringBadge}
                 </div>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   ${cat.name} • ${tx.date} • Lançado por <span class="font-medium">${tx.author || 'Membro'}</span>
@@ -2334,6 +2542,29 @@
       }).join('');
     }
 
+    function updateRecurrenceUI() {
+      const isRec = document.getElementById('tx-is-recurring').checked;
+      const opts = document.getElementById('tx-recurrence-options');
+      const mode = document.getElementById('tx-recurrence-mode').value;
+      const monthsBox = document.getElementById('tx-recurrence-months-box');
+      const hint = document.getElementById('tx-recurrence-hint');
+
+      if (!isRec) {
+        opts.classList.add('hidden');
+        return;
+      }
+
+      opts.classList.remove('hidden');
+      if (mode === 'fixed') {
+        monthsBox.classList.remove('hidden');
+        const mCount = document.getElementById('tx-recurrence-months').value;
+        hint.textContent = `Serão criados ${mCount} lançamentos mensais consecutivos (1/${mCount} até ${mCount}/${mCount}) já visíveis nos próximos meses.`;
+      } else {
+        monthsBox.classList.add('hidden');
+        hint.textContent = 'Será lançado automaticamente todo mês no mesmo dia até você encerrar na aba Movimentações.';
+      }
+    }
+
     function onTxTypeOrCurrencyChange(preservePayment = false) {
       const type = document.getElementById('tx-type').value;
       const currency = document.getElementById('tx-currency').value;
@@ -2378,6 +2609,13 @@
       document.getElementById('tx-id').value = '';
       document.getElementById('tx-modal-title').textContent = 'Nova Movimentação';
 
+      const recWrapper = document.getElementById('tx-recurrence-wrapper');
+      recWrapper.classList.remove('hidden');
+      document.getElementById('tx-is-recurring').checked = false;
+      document.getElementById('tx-recurrence-mode').value = 'ongoing';
+      document.getElementById('tx-recurrence-months').value = '12';
+      updateRecurrenceUI();
+
       const defaultCurr = state.activeCurrency === 'CAD' ? 'CAD' : 'BRL';
       document.getElementById('tx-currency').value = defaultCurr;
       document.getElementById('tx-author').value = state.userName;
@@ -2393,6 +2631,7 @@
       if (editId) {
         const tx = state.transactions.find(t => t.id === editId);
         if (tx) {
+          recWrapper.classList.add('hidden');
           document.getElementById('tx-modal-title').textContent = 'Editar Movimentação';
           document.getElementById('tx-id').value = tx.id;
           document.getElementById('tx-type').value = tx.type;
@@ -3019,12 +3258,16 @@
       const installments = parseInt(document.getElementById('tx-installments').value, 10) || 1;
       const author = document.getElementById('tx-author').value.trim() || state.userName;
 
+      const isRecurring = !id && document.getElementById('tx-is-recurring').checked;
+      const recurrenceMode = document.getElementById('tx-recurrence-mode').value;
+      const recurrenceMonths = parseInt(document.getElementById('tx-recurrence-months').value, 10) || 12;
+
       if (type === 'expense' && paymentMethod === 'credit' && state.cards.length > 0 && !selectedCardId) {
         showToast('Selecione qual cartão de crédito foi usado.', 'error');
         return;
       }
 
-      const payload = {
+      const basePayload = {
         type,
         currency,
         description,
@@ -3038,12 +3281,41 @@
         updatedAt: new Date().toISOString()
       };
 
+      // Modo Local (sem Firebase)
       if (!db || !currentUser) {
         if (id) {
           const idx = state.transactions.findIndex(t => t.id === id);
-          if (idx >= 0) state.transactions[idx] = { ...state.transactions[idx], ...payload };
+          if (idx >= 0) state.transactions[idx] = { ...state.transactions[idx], ...basePayload };
+        } else if (isRecurring && recurrenceMode === 'fixed') {
+          const groupId = 'grp-' + Date.now();
+          for (let i = 0; i < recurrenceMonths; i++) {
+            state.transactions.unshift({
+              id: `local-${groupId}-${i}`,
+              ...basePayload,
+              description: `${description} (${i + 1}/${recurrenceMonths})`,
+              date: addMonthsClamped(date, i),
+              isRecurring: true,
+              recurrenceGroupId: groupId,
+              createdAt: new Date().toISOString()
+            });
+          }
+        } else if (isRecurring && recurrenceMode === 'ongoing') {
+          const ruleId = 'rule-' + Date.now();
+          state.recurringRules.push({
+            id: ruleId,
+            type,
+            currency,
+            description,
+            amount,
+            category,
+            startDate: date,
+            paymentMethod: basePayload.paymentMethod,
+            cardId: basePayload.cardId,
+            author
+          });
+          ensureOngoingRecurringForMonth(state.selectedYear, state.selectedMonth);
         } else {
-          state.transactions.unshift({ id: 'local-' + Date.now(), ...payload, createdAt: new Date().toISOString() });
+          state.transactions.unshift({ id: 'local-' + Date.now(), ...basePayload, createdAt: new Date().toISOString() });
         }
         closeModal('modal-transaction');
         renderAll();
@@ -3051,14 +3323,58 @@
         return;
       }
 
+      // Modo Nuvem (Firebase Firestore)
       try {
-        const colRef = collection(db, 'artifacts', appId, 'public', 'data', `ws_${getSafeWsPrefix()}_transactions`);
+        const wsPrefix = getSafeWsPrefix();
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', `ws_${wsPrefix}_transactions`);
+
         if (id) {
-          await updateDoc(doc(colRef, id), payload);
+          await updateDoc(doc(colRef, id), basePayload);
           showToast('Movimentação atualizada!', 'success');
+        } else if (isRecurring && recurrenceMode === 'fixed') {
+          const groupId = 'grp_' + Date.now();
+          for (let i = 0; i < recurrenceMonths; i++) {
+            await addDoc(colRef, {
+              ...basePayload,
+              description: `${description} (${i + 1}/${recurrenceMonths})`,
+              date: addMonthsClamped(date, i),
+              isRecurring: true,
+              recurrenceGroupId: groupId,
+              createdAt: new Date().toISOString()
+            });
+          }
+          showToast(`${recurrenceMonths} parcelas mensais criadas!`, 'success');
+        } else if (isRecurring && recurrenceMode === 'ongoing') {
+          const ruleId = 'rule_' + Date.now();
+          const newRule = {
+            id: ruleId,
+            type,
+            currency,
+            description,
+            amount,
+            category,
+            startDate: date,
+            paymentMethod: basePayload.paymentMethod,
+            cardId: basePayload.cardId,
+            author
+          };
+          const updatedRules = [...state.recurringRules, newRule];
+          state.recurringRules = updatedRules;
+
+          const firstMonthKey = date.slice(0, 7);
+          const firstDocId = `rec_${ruleId}_${firstMonthKey}`;
+          await setDoc(doc(colRef, firstDocId), {
+            ...basePayload,
+            isRecurring: true,
+            recurrenceRuleId: ruleId,
+            createdAt: new Date().toISOString()
+          }, { merge: true });
+
+          const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', `ws_${wsPrefix}_settings`, 'main');
+          await setDoc(settingsRef, { recurringRules: updatedRules }, { merge: true });
+          showToast('Assinatura contínua ativada!', 'success');
         } else {
-          payload.createdAt = new Date().toISOString();
-          await addDoc(colRef, payload);
+          await addDoc(colRef, { ...basePayload, createdAt: new Date().toISOString() });
           showToast('Lançamento adicionado!', 'success');
         }
         closeModal('modal-transaction');
@@ -3404,6 +3720,12 @@
       document.getElementById('btn-add-card-tab').addEventListener('click', openCardModal);
       document.getElementById('btn-close-month').addEventListener('click', toggleMonthClosing);
 
+      document.getElementById('btn-toggle-recurring-list').addEventListener('click', (e) => {
+        state.showRecurringList = !state.showRecurringList;
+        e.target.textContent = state.showRecurringList ? 'Ocultar' : 'Mostrar';
+        renderRecurringRulesPanel();
+      });
+
       document.getElementById('btn-populate-sample').addEventListener('click', populateSampleData);
       document.getElementById('btn-invite-banner').addEventListener('click', openWorkspaceModal);
 
@@ -3471,6 +3793,10 @@
       document.getElementById('tx-type').addEventListener('change', () => onTxTypeOrCurrencyChange(false));
       document.getElementById('tx-currency').addEventListener('change', () => onTxTypeOrCurrencyChange(false));
       document.getElementById('tx-date').addEventListener('input', clearDateOcrHighlight);
+      document.getElementById('tx-is-recurring').addEventListener('change', updateRecurrenceUI);
+      document.getElementById('tx-recurrence-mode').addEventListener('change', updateRecurrenceUI);
+      document.getElementById('tx-recurrence-months').addEventListener('change', updateRecurrenceUI);
+
       document.getElementById('receipt-file-input').addEventListener('change', handleReceiptImageSelected);
       document.getElementById('btn-toggle-raw-ocr').addEventListener('click', () => {
         document.getElementById('receipt-raw-text').classList.toggle('hidden');
@@ -3508,6 +3834,7 @@
 
         if (action === 'edit-tx' && id) openTransactionModal(id);
         else if (action === 'delete-tx' && id) deleteTransaction(id);
+        else if (action === 'cancel-recurring' && id) cancelOngoingRecurringRule(id);
         else if (action === 'open-fx') openFxModal();
         else if (action === 'open-card') openCardModal();
         else if (action === 'delete-card' && id) deleteCard(id);
